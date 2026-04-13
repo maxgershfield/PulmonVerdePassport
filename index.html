@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skybox Conservation Passport — Pulmón Verde</title>
-  <!-- Deploy: Vercel static site (root index.html). Source of truth: OASIS_CLEAN Pulmon_Verde/portals/public/conservation-passport.html -->
+  <title>Pasaporte de conservación (360°) — Pulmón Verde</title>
+  <!-- Deploy: Vercel static root. Source: OASIS_CLEAN Pulmon_Verde/portals/public/conservation-passport.html · UI en español por defecto. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
@@ -558,40 +558,40 @@
 
 <div id="loading">
   <div class="load-logo">Pulmón Verde</div>
-  <div class="load-sub">Skybox Conservation Passport · The Guide</div>
+  <div class="load-sub">Pasaporte de conservación (cielo 360°) · La Guía</div>
   <div class="load-bar-wrap"><div class="load-bar" id="load-bar"></div></div>
-  <div class="load-status" id="load-status">Loading reserve environment…</div>
+  <div class="load-status" id="load-status">Cargando entorno de la reserva…</div>
 </div>
 
 <div id="passport-auth-gate" class="passport-auth-gate hidden" aria-modal="true" role="dialog" aria-labelledby="passport-gate-title">
   <div class="passport-auth-gate-card">
     <h1 id="passport-gate-title" class="passport-auth-gate-logo">Pulmón Verde</h1>
-    <p class="passport-auth-gate-sub">Conservation passport · Sign in with OASIS to load your profile, or try the demo.</p>
+    <p class="passport-auth-gate-sub">Pasaporte de conservación · Inicia sesión en OASIS para cargar tu perfil, o prueba la demostración.</p>
     <div class="oasis-auth-wrap">
       <form id="gate-auth-form" autocomplete="on">
-        <input type="text" id="gate-auth-user" name="username" autocomplete="username" placeholder="OASIS username" />
-        <input type="password" id="gate-auth-pass" name="password" autocomplete="current-password" placeholder="Password" />
-        <button type="submit" id="gate-auth-submit" class="oasis-auth-btn">Enter passport</button>
+        <input type="text" id="gate-auth-user" name="username" autocomplete="username" placeholder="Usuario OASIS" />
+        <input type="password" id="gate-auth-pass" name="password" autocomplete="current-password" placeholder="Contraseña" />
+        <button type="submit" id="gate-auth-submit" class="oasis-auth-btn">Entrar al pasaporte</button>
         <p id="gate-auth-msg" class="oasis-auth-msg" aria-live="polite"></p>
       </form>
     </div>
-    <button type="button" id="gate-demo-btn" class="gate-demo-link">Continue without signing in (demo)</button>
-    <p style="font-size:0.5rem;color:rgba(232,240,228,0.35);text-align:center;margin-top:0.75rem;letter-spacing:0.06em">Developers: add <code style="color:var(--teal)">?demo=1</code> to skip this screen.</p>
+    <button type="button" id="gate-demo-btn" class="gate-demo-link">Continuar sin iniciar sesión (demo)</button>
+    <p style="font-size:0.5rem;color:rgba(232,240,228,0.35);text-align:center;margin-top:0.75rem;letter-spacing:0.06em">Desarrolladores: añade <code style="color:var(--teal)">?demo=1</code> para omitir esta pantalla.</p>
   </div>
 </div>
 
 <div id="viewport"></div>
 <div id="vignette"></div>
 <div id="scanlines"></div>
-<div id="drag-hint">drag to look around</div>
+<div id="drag-hint">Arrastra para mirar alrededor</div>
 
 <div id="skybox-missing-hint" class="skybox-missing-hint hidden" role="status" aria-live="polite">
-  <p><strong>No skybox URL.</strong> This page follows <code>worldgen-oasis-demo</code>: Blockade generates the jungle; the key never ships in HTML.</p>
+  <p><strong>No hay URL de cielo 360°.</strong> Este flujo sigue <code>worldgen-oasis-demo</code>: Blockade genera la selva; la clave API nunca va en el HTML.</p>
   <ol>
-    <li><code>cd worldgen-oasis-demo</code> → <code>python demo_blockade_pulmon_jungle.py</code> (needs <code>BLOCKADE_LABS_API_KEY</code> in <code>.env</code>)</li>
-    <li>Reload with <code>?skyboxUrl=&lt;paste file_url&gt;</code> or register the skybox in OASIS and use <code>?worldId=&lt;guid&gt;&amp;apiUrl=…</code></li>
+    <li><code>cd worldgen-oasis-demo</code> → <code>python demo_blockade_pulmon_jungle.py</code> (requiere <code>BLOCKADE_LABS_API_KEY</code> en <code>.env</code>)</li>
+    <li>Recarga con <code>?skyboxUrl=&lt;pega file_url&gt;</code> o registra el cielo en OASIS y usa <code>?worldId=&lt;guid&gt;&amp;apiUrl=…</code></li>
   </ol>
-  <p class="sub">Same pattern as <code>skybox-world-viewer.html</code> · see <code>BLOCKADE_LABS_INTEROP.md</code> (Pulmón Verde section).</p>
+  <p class="sub">Mismo patrón que <code>skybox-world-viewer.html</code> · ver <code>BLOCKADE_LABS_INTEROP.md</code> (sección Pulmón Verde).</p>
 </div>
 
 <div id="hud">
@@ -600,15 +600,15 @@
     <div class="tb-section">
       <span class="tb-logo">Pulmón Verde</span>
       <span class="tb-sep">|</span>
-      <span class="tb-sub">The Guide</span>
+      <span class="tb-sub">La Guía</span>
     </div>
     <div class="tb-center">
       <div class="status-dot"></div>
-      <span id="tb-system">OASIS · conservation layer</span>
+      <span id="tb-system">OASIS · capa de conservación</span>
     </div>
     <div class="tb-section">
-      <button type="button" id="tb-oasis-signin" title="Scroll to OASIS sign-in">OASIS sign-in</button>
-      <span id="tier-display" class="tier-badge seed">Seed 🌱</span>
+      <button type="button" id="tb-oasis-signin" title="Ir al inicio de sesión OASIS">Iniciar sesión OASIS</button>
+      <span id="tier-display" class="tier-badge seed">Semilla 🌱</span>
       <span id="tb-clock">--:--:--</span>
     </div>
   </div>
@@ -618,17 +618,17 @@
     <div class="col">
 
       <div class="panel">
-        <div class="panel-hdr">Identity <span class="panel-hdr-tag" id="forest-id-tag">Forest ID</span></div>
+        <div class="panel-hdr">Identidad <span class="panel-hdr-tag" id="forest-id-tag">ID del bosque</span></div>
         <div id="oasis-auth-panel" class="oasis-auth-wrap" style="margin-top:0;border-top:none;padding-top:0">
-          <div class="oa-title">Sign in with OASIS</div>
+          <div class="oa-title">Iniciar sesión con OASIS</div>
           <div id="oasis-auth-signed" style="display:none">
-            <p class="tg-connect-lead" style="margin:0 0 0.4rem">Signed in. Passport and Telegram link use this session.</p>
-            <button type="button" id="oasis-auth-signout" class="oasis-auth-out">Sign out</button>
+            <p class="tg-connect-lead" style="margin:0 0 0.4rem">Sesión iniciada. El pasaporte y el enlace de Telegram usan esta sesión.</p>
+            <button type="button" id="oasis-auth-signout" class="oasis-auth-out">Cerrar sesión</button>
           </div>
           <form id="oasis-auth-form" autocomplete="on">
-            <input type="text" id="oasis-auth-user" name="username" autocomplete="username" placeholder="OASIS username" />
-            <input type="password" id="oasis-auth-pass" name="password" autocomplete="current-password" placeholder="Password" />
-            <button type="submit" id="oasis-auth-submit" class="oasis-auth-btn">Sign in</button>
+            <input type="text" id="oasis-auth-user" name="username" autocomplete="username" placeholder="Usuario OASIS" />
+            <input type="password" id="oasis-auth-pass" name="password" autocomplete="current-password" placeholder="Contraseña" />
+            <button type="submit" id="oasis-auth-submit" class="oasis-auth-btn">Iniciar sesión</button>
             <p id="oasis-auth-msg" class="oasis-auth-msg" aria-live="polite"></p>
           </form>
         </div>
@@ -640,31 +640,31 @@
           <div>
             <div id="av-name">—</div>
             <div id="av-location">🌿 Reserva Pulmón Verde</div>
-            <div id="av-since">Guardian since <span id="member-since">—</span></div>
+            <div id="av-since">Guardián desde <span id="member-since">—</span></div>
           </div>
         </div>
-        <div class="stat-row"><span class="lbl">Passport ID</span><span class="val mono cyan" id="passport-id">—</span></div>
-        <div class="stat-row"><span class="lbl">Chapter</span><span class="val gold" id="current-chapter">La Semilla</span></div>
-        <div class="stat-row"><span class="lbl">Status</span><span class="val badge green" id="member-status">ACTIVE</span></div>
-        <div class="stat-row"><span class="lbl">Last activity</span><span class="val" id="last-checkin">—</span></div>
+        <div class="stat-row"><span class="lbl">ID del pasaporte</span><span class="val mono cyan" id="passport-id">—</span></div>
+        <div class="stat-row"><span class="lbl">Capítulo</span><span class="val gold" id="current-chapter">La Semilla</span></div>
+        <div class="stat-row"><span class="lbl">Estado</span><span class="val badge green" id="member-status">ACTIVO</span></div>
+        <div class="stat-row"><span class="lbl">Última actividad</span><span class="val" id="last-checkin">—</span></div>
       </div>
 
       <div class="panel" id="tg-connect-panel" style="display:none">
-        <div class="panel-hdr">Telegram <span class="panel-hdr-tag">Guide bot</span></div>
+        <div class="panel-hdr">Telegram <span class="panel-hdr-tag">Bot de La Guía</span></div>
         <p id="tg-connect-lead" class="tg-connect-lead"></p>
-        <button type="button" id="tg-connect-btn" class="tg-connect-btn" style="display:none">Open Telegram to connect</button>
+        <button type="button" id="tg-connect-btn" class="tg-connect-btn" style="display:none">Abrir Telegram para conectar</button>
         <p id="tg-connect-status" class="tg-connect-status" aria-live="polite"></p>
       </div>
 
       <div class="panel">
-        <div class="panel-hdr">Tier progress</div>
+        <div class="panel-hdr">Progreso de nivel</div>
         <div class="stat-row">
-          <span class="lbl">Current tier</span>
-          <span class="val badge seed" id="tier-label">Seed 🌱</span>
+          <span class="lbl">Nivel actual</span>
+          <span class="val badge seed" id="tier-label">Semilla 🌱</span>
         </div>
         <div class="divider"></div>
         <div class="stat-row" style="margin-bottom:0.3rem">
-          <span class="lbl">Karma to next tier</span>
+          <span class="lbl">Karma hasta el siguiente nivel</span>
           <span class="val gold" id="karma-to-next">—</span>
         </div>
         <div class="prog-wrap">
@@ -672,7 +672,7 @@
           <span class="prog-pct" id="tier-pct">0%</span>
         </div>
         <div class="stat-row" style="margin-bottom:0.3rem">
-          <span class="lbl">Chapter arc</span>
+          <span class="lbl">Arco de capítulos</span>
           <span class="val cyan" id="chapter-pct">—</span>
         </div>
         <div class="prog-wrap">
@@ -682,7 +682,7 @@
       </div>
 
       <div class="panel">
-        <div class="panel-hdr">Chapter stamps</div>
+        <div class="panel-hdr">Sellos de capítulo</div>
         <div class="stamps-grid" id="stamps"></div>
       </div>
 
@@ -693,7 +693,7 @@
       <div id="center-top">
         <div class="center-stat">
           <div class="big-num" id="c-trees">—</div>
-          <div class="big-lbl">Trees</div>
+          <div class="big-lbl">Árboles</div>
         </div>
         <div class="center-stat">
           <div class="big-num gold" id="c-karma">—</div>
@@ -701,22 +701,22 @@
         </div>
         <div class="center-stat">
           <div class="big-num cyan" id="c-quests">—</div>
-          <div class="big-lbl">Quests done</div>
+          <div class="big-lbl">Misiones hechas</div>
         </div>
         <div class="center-stat">
           <div class="big-num green" id="c-co2">—</div>
-          <div class="big-lbl">CO₂ t/yr</div>
+          <div class="big-lbl">CO₂ t/año</div>
         </div>
       </div>
 
       <div id="center-mid"></div>
 
       <div class="panel" id="center-bottom">
-        <div class="panel-hdr">Recent activity <span class="panel-hdr-tag" id="feed-count">0 events</span><span class="panel-hdr-tag" id="tg-feed-badge" style="display:none;color:var(--teal)"> · Telegram</span></div>
+        <div class="panel-hdr">Actividad reciente <span class="panel-hdr-tag" id="feed-count">0 eventos</span><span class="panel-hdr-tag" id="tg-feed-badge" style="display:none;color:var(--teal)"> · Telegram</span></div>
         <div id="activity-feed">
           <div class="feed-item">
             <span class="feed-ts">—</span>
-            <span class="feed-msg">Loading activity log…</span>
+            <span class="feed-msg">Cargando registro de actividad…</span>
             <span class="feed-pts"></span>
           </div>
         </div>
@@ -727,7 +727,7 @@
     <div class="col">
 
       <div class="panel">
-        <div class="panel-hdr">Conservation karma</div>
+        <div class="panel-hdr">Karma de conservación</div>
         <div class="gauge-wrap">
           <svg id="karma-svg" viewBox="0 0 96 96">
             <circle cx="48" cy="48" r="40" fill="none"
@@ -751,10 +751,10 @@
             <span class="gauge-lbl">karma</span>
           </div>
         </div>
-        <div class="stat-row"><span class="lbl">Species documented</span><span class="val gold" id="species-count">—</span></div>
-        <div class="stat-row"><span class="lbl">PGT hours (est.)</span><span class="val" id="pgt-hours">—</span></div>
+        <div class="stat-row"><span class="lbl">Especies documentadas</span><span class="val gold" id="species-count">—</span></div>
+        <div class="stat-row"><span class="lbl">Horas PGT (aprox.)</span><span class="val" id="pgt-hours">—</span></div>
         <div class="divider"></div>
-        <div class="stat-row"><span class="lbl">Next milestone</span><span class="val gold" id="next-milestone">250 karma → Root tier</span></div>
+        <div class="stat-row"><span class="lbl">Próximo hito</span><span class="val gold" id="next-milestone">250 karma → nivel Raíz</span></div>
         <div class="prog-wrap">
           <div class="prog-track">
             <div class="prog-fill green" id="milestone-bar" style="width:0%"></div>
@@ -764,37 +764,37 @@
       </div>
 
       <div class="panel">
-        <div class="panel-hdr">Active quests</div>
+        <div class="panel-hdr">Misiones activas</div>
         <div id="quest-list">
           <div class="quest-item">
             <div class="quest-dot active"></div>
             <div class="min-w-0">
-              <div class="quest-name">Register 10 trees — Sembrador path</div>
-              <div class="quest-meta">Chapter 1 · <span id="q-trees-progress">0 / 10 trees</span></div>
+              <div class="quest-name">Registrar 10 árboles — ruta Sembrador</div>
+              <div class="quest-meta">Capítulo 1 · <span id="q-trees-progress">0 / 10 árboles</span></div>
             </div>
             <div class="quest-reward">+🌿</div>
           </div>
           <div class="quest-item">
             <div class="quest-dot"></div>
             <div class="min-w-0">
-              <div class="quest-name">Document 5 species on the trail</div>
-              <div class="quest-meta">Biodiversity · The Guide</div>
+              <div class="quest-name">Documentar 5 especies en el sendero</div>
+              <div class="quest-meta">Biodiversidad · La Guía</div>
             </div>
             <div class="quest-reward">+karma</div>
           </div>
           <div class="quest-item">
             <div class="quest-dot"></div>
             <div class="min-w-0">
-              <div class="quest-name">Complete La Raíz check-in (Ch.2)</div>
-              <div class="quest-meta">Season Mar–May · <code style="font-size:0.55rem">the-guide-playa</code></div>
+              <div class="quest-name">Completar check-in La Raíz (cap. 2)</div>
+              <div class="quest-meta">Temporada mar–may · <code style="font-size:0.55rem">the-guide-playa</code></div>
             </div>
-            <div class="quest-reward">+stamp</div>
+            <div class="quest-reward">+sello</div>
           </div>
           <div class="quest-item">
             <div class="quest-dot"></div>
             <div class="min-w-0">
-              <div class="quest-name">Wildlife witness NFT</div>
-              <div class="quest-meta">Proof via OASIS · one sighting</div>
+              <div class="quest-name">NFT testigo de fauna</div>
+              <div class="quest-meta">Prueba vía OASIS · un avistamiento</div>
             </div>
             <div class="quest-reward">+NFT</div>
           </div>
@@ -805,14 +805,14 @@
   </div>
 
   <div id="ticker">
-    <div id="ticker-label">LIVE</div>
+    <div id="ticker-label">EN VIVO</div>
     <div id="ticker-track">
       <div id="ticker-scroll">
-        PULMÓN VERDE · YUCATÁN COASTAL RESERVE · THE GUIDE ·
-        CHAPTER SEASONS: LA SEMILLA → EL CÍRCULO ·
-        REGISTER TREES · EARN KARMA · OASIS STAR CONSERVATION LAYER ·
-        QUEST COMPLETION VIA /api/quest/complete ·
-        PULMÓN SKYBOX PASSPORT
+        PULMÓN VERDE · RESERVA COSTERA YUCATÁN · LA GUÍA ·
+        TEMPORADAS DE CAPÍTULO: LA SEMILLA → EL CÍRCULO ·
+        REGISTRA ÁRBOLES · GANA KARMA · OASIS STAR CAPA DE CONSERVACIÓN ·
+        MISIONES VÍA /api/quest/complete ·
+        PASAPORTE SKYBOX PULMÓN
       </div>
     </div>
   </div>
@@ -865,12 +865,12 @@ const CHAPTER_NAMES = [
 ];
 
 const TIERS = [
-  { id: 'seed', label: 'Seed 🌱', min: 0, next: 250 },
-  { id: 'root', label: 'Root 🪨', min: 250, next: 600 },
-  { id: 'flower', label: 'Flower 🌸', min: 600, next: 1200 },
-  { id: 'storm', label: 'Storm ⛈️', min: 1200, next: 2500 },
-  { id: 'guardian', label: 'Guardian 🦅', min: 2500, next: 5000 },
-  { id: 'custodian', label: 'Custodian ✨', min: 5000, next: null },
+  { id: 'seed', label: 'Semilla 🌱', min: 0, next: 250 },
+  { id: 'root', label: 'Raíz 🪨', min: 250, next: 600 },
+  { id: 'flower', label: 'Flor 🌸', min: 600, next: 1200 },
+  { id: 'storm', label: 'Tormenta ⛈️', min: 1200, next: 2500 },
+  { id: 'guardian', label: 'Guardián 🦅', min: 2500, next: 5000 },
+  { id: 'custodian', label: 'Custodio ✨', min: 5000, next: null },
 ];
 
 const loadBar = document.getElementById('load-bar');
@@ -916,8 +916,8 @@ function mergeActivityForFeed(oasisActivity, tgMessages) {
     const sort = Number.isNaN(d.getTime()) ? 0 : d.getTime();
     const tsLabel = Number.isNaN(d.getTime())
       ? '—'
-      : d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-    const prefix = m.direction === 'out' ? 'Guide · ' : '';
+      : d.toLocaleString('es-MX', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const prefix = m.direction === 'out' ? 'Guía · ' : '';
     rows.push({
       sort,
       tsLabel,
@@ -941,7 +941,7 @@ function renderActivityFeed(p, tgMessages) {
     msg.className = 'feed-msg';
     msg.style.color = 'var(--dim)';
     msg.textContent =
-      'No activity yet. Complete a trail quest, or sign in with OASIS and connect the Guide bridge (?bridge=) so Telegram (linked via ChatBridge) appears here.';
+      'Aún no hay actividad. Completa una misión en el sendero, o inicia sesión en OASIS y conecta el puente de La Guía (?bridge=) para que aparezcan aquí los mensajes de Telegram (vía ChatBridge).';
     div.appendChild(msg);
     feedEl.appendChild(div);
   } else {
@@ -963,7 +963,7 @@ function renderActivityFeed(p, tgMessages) {
       feedEl.appendChild(div);
     });
   }
-  document.getElementById('feed-count').textContent = `${merged.length} events`;
+  document.getElementById('feed-count').textContent = `${merged.length} eventos`;
 }
 
 /** Avatar-linked feed: bridge validates JWT against OASIS and returns Telegram log for that avatar. */
@@ -1070,7 +1070,7 @@ function setupTelegramConnectUI() {
   if (!jwt) {
     panel.dataset.linked = '0';
     lead.textContent =
-      'Sign in with OASIS on this device, then the button appears — one tap opens Telegram to finish linking (no IDs to copy).';
+      'Inicia sesión en OASIS en este dispositivo; entonces aparece el botón: un toque abre Telegram para terminar el enlace (sin copiar IDs).';
     btn.style.display = 'none';
     st.textContent = '';
     return;
@@ -1079,8 +1079,8 @@ function setupTelegramConnectUI() {
   function applyLinkedUi(botUsername) {
     panel.dataset.linked = '1';
     lead.textContent =
-      'Guide bot is linked to this OASIS account. Telegram lines appear in Recent activity below (~12s). Send from the operator dashboard to test end-to-end.';
-    btn.textContent = botUsername ? `Open @${botUsername} in Telegram` : 'Open bot in Telegram';
+      'El bot de La Guía está vinculado a esta cuenta OASIS. Las líneas de Telegram aparecen en Actividad reciente abajo (~12 s). Envía desde el panel del operador para probar de punta a punta.';
+    btn.textContent = botUsername ? `Abrir @${botUsername} en Telegram` : 'Abrir el bot en Telegram';
     btn.style.display = '';
     st.textContent = '';
   }
@@ -1088,8 +1088,8 @@ function setupTelegramConnectUI() {
   function applyNeedsLinkUi() {
     panel.dataset.linked = '0';
     lead.textContent =
-      'Tap the button — we open Telegram with a secure link. Press Start there once to attach this passport (or fix bridge URL / sign-in if this stays stuck).';
-    btn.textContent = 'Connect Telegram';
+      'Toca el botón: abrimos Telegram con un enlace seguro. Pulsa Iniciar allí una vez para vincular este pasaporte (o revisa la URL del puente / inicio de sesión si se queda bloqueado).';
+    btn.textContent = 'Conectar Telegram';
     btn.style.display = '';
     st.textContent = '';
   }
@@ -1108,7 +1108,7 @@ function setupTelegramConnectUI() {
       }
       return;
     }
-    st.textContent = 'Opening…';
+    st.textContent = 'Abriendo…';
     btn.disabled = true;
     try {
       const res = await fetch(`${bridge}/api/link/telegram-start`, {
@@ -1117,14 +1117,14 @@ function setupTelegramConnectUI() {
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) {
-        st.textContent = j.error || `Could not start link (${res.status})`;
+        st.textContent = j.error || `No se pudo iniciar el enlace (${res.status})`;
         btn.disabled = false;
         return;
       }
       if (j.openUrl) window.open(j.openUrl, '_blank', 'noopener,noreferrer');
-      st.textContent = 'In Telegram, press Start. Then return here — activity updates within ~12s.';
+      st.textContent = 'En Telegram, pulsa Iniciar. Luego vuelve aquí: la actividad se actualiza en ~12 s.';
     } catch (e) {
-      st.textContent = e?.message || 'Network error';
+      st.textContent = e?.message || 'Error de red';
     }
     btn.disabled = false;
   };
@@ -1166,10 +1166,10 @@ async function requestOasisJwt(username, password) {
   });
   const authJson = await authRes.json().catch(() => ({}));
   if (!authRes.ok) {
-    throw new Error(authJson.message || `Sign-in failed (${authRes.status})`);
+    throw new Error(authJson.message || `Fallo al iniciar sesión (${authRes.status})`);
   }
   const token = jwtFromAuthJson(authJson);
-  if (!token) throw new Error('No token in response.');
+  if (!token) throw new Error('No hay token en la respuesta.');
   return token;
 }
 
@@ -1226,25 +1226,25 @@ function setupPassportAuthGate(onDemoContinue) {
     const password = passEl?.value || '';
     if (!username || !password) {
       msg.classList.add('err');
-      msg.textContent = 'Enter username and password.';
+      msg.textContent = 'Introduce usuario y contraseña.';
       return;
     }
     submit.disabled = true;
-    msg.textContent = 'Signing in…';
+    msg.textContent = 'Iniciando sesión…';
     try {
       const token = await requestOasisJwt(username, password);
       try {
         localStorage.setItem(JWT_KEY, token);
       } catch {
         msg.classList.add('err');
-        msg.textContent = 'Could not save session.';
+        msg.textContent = 'No se pudo guardar la sesión.';
         submit.disabled = false;
         return;
       }
       window.location.reload();
     } catch (err) {
       msg.classList.add('err');
-      msg.textContent = err?.message || 'Network error';
+      msg.textContent = err?.message || 'Error de red';
       submit.disabled = false;
     }
   });
@@ -1300,25 +1300,25 @@ function setupOasisAuthUI() {
     const password = passEl?.value || '';
     if (!username || !password) {
       msg.classList.add('err');
-      msg.textContent = 'Enter username and password.';
+      msg.textContent = 'Introduce usuario y contraseña.';
       return;
     }
     submit.disabled = true;
-    msg.textContent = 'Signing in…';
+    msg.textContent = 'Iniciando sesión…';
     try {
       const token = await requestOasisJwt(username, password);
       try {
         localStorage.setItem(JWT_KEY, token);
       } catch {
         msg.classList.add('err');
-        msg.textContent = 'Could not save session.';
+        msg.textContent = 'No se pudo guardar la sesión.';
         submit.disabled = false;
         return;
       }
       window.location.reload();
     } catch (err) {
       msg.classList.add('err');
-      msg.textContent = err?.message || 'Network error';
+      msg.textContent = err?.message || 'Error de red';
       submit.disabled = false;
     }
   });
@@ -1350,20 +1350,20 @@ async function resolveSkyboxImageUrl() {
     });
     const authJson = await authRes.json().catch(() => ({}));
     if (!authRes.ok) {
-      throw new Error(authJson.message || `OASIS auth failed: ${authRes.status}`);
+      throw new Error(authJson.message || `Autenticación OASIS fallida: ${authRes.status}`);
     }
     token = jwtFromAuthJson(authJson);
-    if (!token) throw new Error('No JWT in authenticate response');
+    if (!token) throw new Error('No hay JWT en la respuesta de autenticación');
   }
 
   const opts = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
   const loadRes = await fetch(`${apiUrl}/api/data/load-holon/${encodeURIComponent(worldId)}`, opts);
   const loadJson = await loadRes.json().catch(() => ({}));
   if (!loadRes.ok) {
-    throw new Error(loadJson.message || `load-holon failed: ${loadRes.status}`);
+    throw new Error(loadJson.message || `load-holon falló: ${loadRes.status}`);
   }
   if (loadJson?.isError) {
-    throw new Error(loadJson?.message || 'Load holon error');
+    throw new Error(loadJson?.message || 'Error al cargar el holon');
   }
 
   const holon = loadJson?.result ?? loadJson?.Result ?? loadJson;
@@ -1389,7 +1389,7 @@ function mapOasisDetail(detail, trees, species, co2, questsDone, stamps, activit
   const id = detail.id || detail.avatarId || '';
   const first = detail.firstName || detail.FirstName || '';
   const last = detail.lastName || detail.LastName || '';
-  const name = `${first} ${last}`.trim() || detail.username || detail.Username || 'Guardian';
+  const name = `${first} ${last}`.trim() || detail.username || detail.Username || 'Guardián';
   const karma = Number(detail.karma ?? detail.Karma ?? 0) || 0;
   const rawMeta = detail.metadata ?? detail.Metadata ?? detail.metaData;
   const meta = rawMeta && typeof rawMeta === 'object' ? rawMeta : {};
@@ -1448,7 +1448,7 @@ async function fetchOasisPassport() {
     }
 
     const activity = [
-      { ts: 'now', msg: 'Passport synced from OASIS', pts: '' },
+      { ts: 'now', msg: 'Pasaporte sincronizado con OASIS', pts: '' },
     ];
 
     return mapOasisDetail(detail, 0, 0, 0, 0, [], activity);
@@ -1460,11 +1460,11 @@ async function fetchOasisPassport() {
 
 function mockPassport() {
   return {
-    name: 'Demo Guardian',
+    name: 'Guardián demo',
     avatarId: 'demo-pv-001',
     forestId: 'PV-DEMO-01',
     memberSince: '2025-11',
-    lastCheckin: 'Today · trail check-in',
+    lastCheckin: 'Hoy · registro en el sendero',
     tier: 'seed',
     karma: 180,
     treesRegistered: 10,
@@ -1475,10 +1475,10 @@ function mockPassport() {
     stamps: ['semilla'],
     source: 'mock',
     activity: [
-      { ts: '10:12', msg: 'Chapter 1 field session logged · La Semilla', pts: '+karma' },
-      { ts: 'Yesterday', msg: 'Tree holon updated — ceiba plot A', pts: '' },
-      { ts: 'Mon', msg: 'Species note: iguana (Zaphod) on transect', pts: '+proof' },
-      { ts: 'Sun', msg: 'Conservation Passport activated · Tier Seed', pts: '🌱' },
+      { ts: '10:12', msg: 'Sesión de campo cap. 1 registrada · La Semilla', pts: '+karma' },
+      { ts: 'Ayer', msg: 'Holon de árbol actualizado — parcela ceiba A', pts: '' },
+      { ts: 'Lun', msg: 'Nota de especie: iguana (Zaphod) en transecto', pts: '+prueba' },
+      { ts: 'Dom', msg: 'Pasaporte de conservación activado · nivel Semilla', pts: '🌱' },
     ],
   };
 }
@@ -1490,7 +1490,7 @@ function renderPassport(p) {
   document.getElementById('member-since').textContent = p.memberSince || '—';
   document.getElementById('last-checkin').textContent = p.lastCheckin || '—';
   document.getElementById('passport-id').textContent = (p.avatarId || 'DEMO').toString().slice(0, 14).toUpperCase();
-  document.getElementById('forest-id-tag').textContent = p.forestId || 'Forest ID';
+  document.getElementById('forest-id-tag').textContent = p.forestId || 'ID del bosque';
 
   const tier = (p.tier || 'seed').toLowerCase();
   const tierIdx = Math.max(0, TIERS.findIndex(t => t.id === tier));
@@ -1510,7 +1510,7 @@ function renderPassport(p) {
     document.getElementById('tier-bar').style.width = prog + '%';
     document.getElementById('tier-pct').textContent = prog + '%';
   } else {
-    document.getElementById('karma-to-next').textContent = 'Max tier';
+    document.getElementById('karma-to-next').textContent = 'Nivel máximo';
     document.getElementById('tier-bar').style.width = '100%';
     document.getElementById('tier-pct').textContent = '100%';
   }
@@ -1522,7 +1522,7 @@ function renderPassport(p) {
   `).join('');
 
   const chapterPct = Math.round((earned.size / CHAPTER_NAMES.length) * 100);
-  document.getElementById('chapter-pct').textContent = `${earned.size} / ${CHAPTER_NAMES.length} chapters`;
+  document.getElementById('chapter-pct').textContent = `${earned.size} / ${CHAPTER_NAMES.length} capítulos`;
   document.getElementById('chapter-bar').style.width = chapterPct + '%';
   document.getElementById('chapter-bar-pct').textContent = chapterPct + '%';
 
@@ -1553,16 +1553,16 @@ function renderPassport(p) {
   const into = nextTier ? Math.max(0, karma - prevK) : span;
   document.getElementById('next-milestone').textContent = nextTier
     ? `${nextK} karma → ${nextTier.label}`
-    : 'Custodian — circle complete';
+    : 'Custodio — círculo completo';
   document.getElementById('milestone-bar').style.width = nextTier
     ? Math.min(100, Math.round((into / span) * 100)) + '%'
     : '100%';
   document.getElementById('milestone-pct').textContent = nextTier
     ? `${Math.min(karma, nextK)}/${nextK}`
-    : 'max';
+    : 'máx.';
 
   const trees = p.treesRegistered || 0;
-  document.getElementById('q-trees-progress').textContent = `${Math.min(trees, 10)} / 10 trees`;
+  document.getElementById('q-trees-progress').textContent = `${Math.min(trees, 10)} / 10 árboles`;
   const firstDot = document.querySelector('#quest-list .quest-dot');
   if (firstDot) {
     firstDot.classList.remove('active', 'done');
@@ -1573,7 +1573,7 @@ function renderPassport(p) {
   lastPassport = p;
   renderActivityFeed(p, lastTelegramMessages);
 
-  document.getElementById('member-status').textContent = p.source === 'oasis' ? 'LINKED' : 'DEMO';
+  document.getElementById('member-status').textContent = p.source === 'oasis' ? 'VINCULADO' : 'DEMO';
 }
 
 /**
@@ -1582,10 +1582,10 @@ function renderPassport(p) {
  */
 async function loadEquirectTextureFromUrl(url, onProgress) {
   const res = await fetch(url, { mode: 'cors', credentials: 'omit', cache: 'force-cache' });
-  if (!res.ok) throw new Error(`Skybox HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`Cielo 360° HTTP ${res.status}`);
   const total = parseInt(res.headers.get('Content-Length') || '0', 10) || 0;
   const reader = res.body?.getReader();
-  if (!reader) throw new Error('Skybox: no response body');
+  if (!reader) throw new Error('Cielo 360°: sin cuerpo de respuesta');
   const chunks = [];
   let received = 0;
   for (;;) {
@@ -1624,7 +1624,7 @@ function startViewer(imageUrl) {
   container.appendChild(renderer.domElement);
 
   const revealPassport = () => {
-    setLoad(100, 'Passport ready');
+    setLoad(100, 'Pasaporte listo');
     setTimeout(() => {
       document.getElementById('loading').classList.add('fade-out');
       setTimeout(() => { document.getElementById('loading').style.display = 'none'; }, 900);
@@ -1646,17 +1646,17 @@ function startViewer(imageUrl) {
     hintEl.classList.remove('hidden');
     scene.background = new THREE.Color(0x030a06);
     setLoad(100, triedFallback
-      ? 'Skybox failed after fetch + direct load. Use npm run dev and open /conservation-passport.html (not file://).'
-      : 'Skybox download failed — check network.');
+      ? 'Fallo del cielo 360° tras descarga y carga directa. Usa npm run dev y abre /conservation-passport.html (no file://).'
+      : 'Fallo al descargar el cielo 360°: revisa la red.');
     loadStatus.style.color = '#e8a090';
     revealPassport();
   };
 
   if (imageUrl) {
     hintEl.classList.add('hidden');
-    setLoad(70, 'Downloading skybox (large image, may take a bit)…');
+    setLoad(70, 'Descargando cielo 360° (imagen grande, puede tardar)…');
     loadEquirectTextureFromUrl(imageUrl, (pct) => {
-      setLoad(70 + Math.floor(pct * 0.27), `Downloading skybox · ${pct}%`);
+      setLoad(70 + Math.floor(pct * 0.27), `Descargando cielo 360° · ${pct}%`);
     })
       .then(applyTexture)
       .catch((err) => {
@@ -1671,7 +1671,7 @@ function startViewer(imageUrl) {
       });
   } else {
     hintEl.classList.remove('hidden');
-    setLoad(100, 'No skybox URL — see note below');
+    setLoad(100, 'Sin URL de cielo 360° — ver nota abajo');
     revealPassport();
   }
 
@@ -1714,30 +1714,30 @@ function startViewer(imageUrl) {
 
 async function enterPassportExperience() {
   hidePassportAuthGate();
-  setLoad(5, 'Authenticating…');
+  setLoad(5, 'Autenticando…');
 
   let passport = await fetchOasisPassport();
   if (!passport) passport = mockPassport();
 
-  setLoad(18, 'Rendering passport…');
+  setLoad(18, 'Generando pasaporte…');
   renderPassport(passport);
   setupOasisAuthUI();
   wireTelegramFeed();
   setupTelegramConnectUI();
 
-  setLoad(48, 'Resolving skybox…');
+  setLoad(48, 'Resolviendo cielo 360°…');
   let skyImage = DEFAULT_PULMON_BLOCKADE_SKYBOX;
   try {
     skyImage = await resolveSkyboxImageUrl();
   } catch (e) {
     console.warn('Skybox resolve failed (using default Blockade URL):', e);
     loadStatus.style.color = '#e8a090';
-    setLoad(52, `${e?.message || e} — using default jungle skybox`);
+    setLoad(52, `${e?.message || e} — usando cielo selva por defecto`);
     skyImage = DEFAULT_PULMON_BLOCKADE_SKYBOX;
   }
   if (!skyImage) skyImage = DEFAULT_PULMON_BLOCKADE_SKYBOX;
 
-  setLoad(62, 'Starting 3D view…');
+  setLoad(62, 'Iniciando vista 3D…');
   startViewer(skyImage);
 }
 

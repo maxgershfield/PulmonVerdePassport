@@ -1,6 +1,6 @@
 # Pulmón Verde — Skybox Conservation Passport
 
-Static single-page app: full-screen Blockade Labs equirectangular jungle (360°) with the conservation passport HUD.
+Static single-page app: full-screen Blockade Labs equirectangular jungle (360°) with the conservation passport HUD. **User interface defaults to Spanish (es).**
 
 ## Canonical source
 
